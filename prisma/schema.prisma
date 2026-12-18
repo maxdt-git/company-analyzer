@@ -13,3 +13,51 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
+
+enum AnalysisStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+enum OfficerType {
+  LEGAL_PERSON
+  NATURAL_PERSON
+}
+
+model Company {
+  id              String       @id @default(cuid())
+  siren           String       @unique
+  name            String
+  address         String?
+  companyCreation DateTime?
+  officers        Officer[]
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+  aiAnalyses      AIAnalysis[]
+}
+
+model Officer {
+  id          String      @id @default(cuid())
+  name        String
+  role        String
+  birthdate   String?
+  typeOfficer OfficerType
+  company     Company     @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  companyId   String
+  @@index([companyId])
+}
+
+model AIAnalysis {
+  id        String         @id @default(cuid())
+  company   Company        @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  model     String
+  output    String?
+  status    AnalysisStatus @default(PENDING)
+  error     String?
+  startedAt DateTime?
+  companyId String
+  createdAt DateTime       @default(now())
+  @@index([companyId])
+}
