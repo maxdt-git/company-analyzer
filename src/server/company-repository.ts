@@ -22,3 +22,9 @@ export async function saveCompany(data: CompanyData) {
     include: { officers: true },
   });
 }
+
+export async function listCompanies() {
+  return prisma.company.findMany({
+    orderBy: { createdAt: "desc" },
+  });
+}
