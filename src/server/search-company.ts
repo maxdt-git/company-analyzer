@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { CompanyData, OfficerData } from "@/server/company";
 import { OfficerType } from "@/generated/prisma/enums";
 
 const naturalPersonSchema = z.object({
@@ -35,21 +36,6 @@ const searchResponseSchema = z.object({
 type ApiCompany = z.infer<typeof companySchema>;
 
 type ApiOfficer = z.infer<typeof officerSchema>;
-
-type OfficerData = {
-  name: string;
-  role: string | null;
-  birthdate: string | null;
-  typeOfficer: OfficerType;
-};
-
-type CompanyData = {
-  siren: string;
-  name: string;
-  address: string | null;
-  companyCreation: Date | null;
-  officers: OfficerData[];
-};
 
 function mapOfficer(officer: ApiOfficer): OfficerData {
   if (officer.type_dirigeant === "personne morale") {
