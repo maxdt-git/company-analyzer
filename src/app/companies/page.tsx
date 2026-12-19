@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { listCompanies } from "@/server/company-repository";
 import Link from "next/link";
+import { SearchForm } from "./search-form";
 
 // first components - read base et display list
 async function CompanyList() {
@@ -25,6 +26,7 @@ export default function CompaniesPage() {
   return (
     <main>
       <h1>Entreprises analysees</h1>
+      <SearchForm />
       <Suspense fallback={<p>Chargement...</p>}>
         <CompanyList />
       </Suspense>
