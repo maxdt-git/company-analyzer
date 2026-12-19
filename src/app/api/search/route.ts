@@ -13,9 +13,7 @@ export async function GET(request: NextRequest) {
     const data = await searchCompanies(query);
     return Response.json({ data: data });
   } catch (error) {
-    return Response.json(
-      { error: "Bad Gateway" },
-      { status: 502 },
-    );
+    console.error(error);
+    return Response.json({ error: "Bad Gateway" }, { status: 502 });
   }
 }
