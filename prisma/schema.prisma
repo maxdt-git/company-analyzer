@@ -41,7 +41,7 @@ model Company {
 model Officer {
   id          String      @id @default(cuid())
   name        String
-  role        String
+  role        String?
   birthdate   String?
   typeOfficer OfficerType
   company     Company     @relation(fields: [companyId], references: [id], onDelete: Cascade)
