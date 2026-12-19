@@ -28,3 +28,14 @@ export async function listCompanies() {
     orderBy: { createdAt: "desc" },
   });
 }
+
+export async function getCompany(id: string) {
+  return prisma.company.findUnique({
+    where: {
+      id: id,
+    },
+    include: {
+      officers: true,
+    },
+  });
+}

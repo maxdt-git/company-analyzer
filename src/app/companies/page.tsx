@@ -1,17 +1,19 @@
 import { Suspense } from "react";
 import { listCompanies } from "@/server/company-repository";
+import Link from "next/link";
 
 // first components - read base et display list
 async function CompanyList() {
   const companies = await listCompanies();
   if (companies.length === 0) {
-    return <p>Aucune entreprise enregistree</p>
+    return <p>Aucune entreprise enregistree</p>;
   }
   return (
     <ul>
       {companies.map((company) => (
         <li key={company.id}>
-          {company.name} - {company.siren}
+          <Link href={`/companies/${company.id}`}>{company.name}</Link> -{" "}
+          {company.siren}
         </li>
       ))}
     </ul>
