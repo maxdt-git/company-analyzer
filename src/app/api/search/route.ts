@@ -5,7 +5,7 @@ export async function GET(request: NextRequest) {
   const query = request.nextUrl.searchParams.get("q");
   if (!query || query.length < 3) {
     return Response.json(
-      { error: "la recherche doit faire minimum 3 caracteres" },
+      { error: "La recherche doit faire au moins 3 caractères" },
       { status: 400 },
     );
   }
@@ -14,6 +14,9 @@ export async function GET(request: NextRequest) {
     return Response.json({ data: data });
   } catch (error) {
     console.error(error);
-    return Response.json({ error: "Bad Gateway" }, { status: 502 });
+    return Response.json(
+      { error: "Le service de recherche est indisponible" },
+      { status: 502 },
+    );
   }
 }

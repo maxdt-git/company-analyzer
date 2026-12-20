@@ -7,7 +7,7 @@ import { SearchForm } from "./search-form";
 async function CompanyList() {
   const companies = await listCompanies();
   if (companies.length === 0) {
-    return <p>Aucune entreprise enregistree</p>;
+    return <p>Aucune entreprise enregistrée</p>;
   }
   return (
     <ul>
@@ -25,9 +25,10 @@ async function CompanyList() {
 export default function CompaniesPage() {
   return (
     <main>
-      <h1>Entreprises analysees</h1>
+      <h1>Entreprises analysées</h1>
       <SearchForm />
-      <Suspense fallback={<p>Chargement...</p>}>
+      <h2>Entreprises enregistrées</h2>
+      <Suspense fallback={<p>Chargement…</p>}>
         <CompanyList />
       </Suspense>
     </main>

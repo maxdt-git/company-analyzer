@@ -12,22 +12,22 @@ async function CompanyDetail({ params }: { params: Promise<{ id: string }> }) {
 
   return (
     <main>
-      <Link href="/companies">Retour a la liste</Link>
+      <Link href="/companies">← Retour à la liste</Link>
       <h1>{company.name}</h1>
       <ul>
-        <li>SIREN: {company.siren}</li>
-        <li>{company.address ? company.address : "Pas d'adresse donnee"}</li>
+        <li>SIREN : {company.siren}</li>
+        <li>{company.address ? company.address : "Adresse non communiquée"}</li>
         <li>
           {company.companyCreation
-            ? `Date de creation: ${company.companyCreation?.toLocaleDateString("fr-FR")}`
-            : "Date de creation de l'entreprise inconnue"}
+            ? `Date de création : ${company.companyCreation.toLocaleDateString("fr-FR")}`
+            : "Date de création inconnue"}
         </li>
       </ul>
       <h2>Dirigeants</h2>
       <ul>
         {company.officers.map((officer) => (
           <li key={officer.id}>
-            {officer.role ? `${officer.name} - ${officer.role}` : officer.name}
+            {officer.role ? `${officer.name} — ${officer.role}` : officer.name}
           </li>
         ))}
       </ul>
@@ -37,7 +37,7 @@ async function CompanyDetail({ params }: { params: Promise<{ id: string }> }) {
 
 export default function Page(props: PageProps<"/companies/[id]">) {
   return (
-    <Suspense fallback={<p>Chargement...</p>}>
+    <Suspense fallback={<p>Chargement…</p>}>
       <CompanyDetail params={props.params} />
     </Suspense>
   );

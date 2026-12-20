@@ -25,7 +25,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error(error);
     return Response.json(
-      { error: "Service de recherche est indisponible" },
+      { error: "Le service de recherche est indisponible" },
       { status: 502 },
     );
   }
