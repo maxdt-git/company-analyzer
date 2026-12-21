@@ -18,9 +18,9 @@ export async function processAnalysis(
 
   try {
     const output = await provider.summarize(analysis.company);
-    await markCompleted(analysisId, output);
+    return await markCompleted(analysisId, output);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    await markFailed(analysisId, message);
+    return await markFailed(analysisId, message);
   }
 }

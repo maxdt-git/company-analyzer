@@ -51,3 +51,13 @@ export async function getAnalysisWithCompany(id: string) {
     },
   });
 }
+
+export async function getLatestAnalysis(companyId: string) {
+  return prisma.aIAnalysis.findFirst({
+    where: {
+      companyId: companyId,
+      status: AnalysisStatus.COMPLETED,
+    },
+    orderBy: { createdAt: "desc" },
+  });
+}

@@ -2,6 +2,8 @@ import { getCompany } from "@/server/company-repository";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import Link from "next/link";
+import { getLatestAnalysis } from "@/server/analysis-repository";
+import { GenerateAnalysisButton } from "./analysis-button";
 
 async function CompanyDetail({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -9,6 +11,7 @@ async function CompanyDetail({ params }: { params: Promise<{ id: string }> }) {
   if (!company) {
     notFound();
   }
+  const lastAnalysis = await getLatestAnalysis(id);
 
   return (
     <main>
@@ -31,6 +34,18 @@ async function CompanyDetail({ params }: { params: Promise<{ id: string }> }) {
           </li>
         ))}
       </ul>
+      <h2>Analyse IA</h2>
+      <GenerateAnalysisButton companyId={company.id} />
+      {lastAnalysis ? (
+        <div>
+          {`Générée le ${lastAnalysis.createdAt.toLocaleDateString("fr-FR")}`}
+          <p />
+          <p>{lastAnalysis.output}</p>
+          <p>Analyse générée par IA, à vérifier avec les données ci-dessus.</p>
+        </div>
+      ) : (
+        <p>Aucune analyse pour le moment</p>
+      )}
     </main>
   );
 }
