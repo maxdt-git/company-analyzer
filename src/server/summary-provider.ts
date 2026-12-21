@@ -35,10 +35,12 @@ export function buildCompanyPrompt(company: CompanyData): string {
     company.officers.length > 0
       ? company.officers.map(formatOfficer).join("\n")
       : "Aucun dirigeant renseigné.";
-  const legalPersons =
-    company.officers.filter((officer) => officer.typeOfficer === "LEGAL_PERSON")
-  const naturalPersons =
-    company.officers.filter((officer) => officer.typeOfficer === "NATURAL_PERSON")
+  const legalPersons = company.officers.filter(
+    (officer) => officer.typeOfficer === "LEGAL_PERSON",
+  );
+  const naturalPersons = company.officers.filter(
+    (officer) => officer.typeOfficer === "NATURAL_PERSON",
+  );
 
   return `Date du jour : ${new Date().toLocaleDateString("fr-FR")}
 
