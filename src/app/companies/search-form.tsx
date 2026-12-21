@@ -85,6 +85,10 @@ export function SearchForm() {
     setSubmittedQuery(values.query);
   }
 
+  function onInvalid() {
+    setSubmittedQuery(null);
+  }
+
   // affichage
   return (
     <section className="space-y-4">
@@ -96,7 +100,7 @@ export function SearchForm() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleSubmit(onSubmit)} className="flex gap-3">
+          <form onSubmit={handleSubmit(onSubmit, onInvalid)} className="flex gap-3">
             <div className="flex-1 space-y-1">
               <Input
                 {...register("query")}
